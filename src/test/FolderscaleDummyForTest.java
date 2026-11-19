@@ -1,6 +1,6 @@
 package test;
-import mjl.Folderinfo;
-import mjl.Folderscale;
+import main.java.mjl.folderw.model.Folderinfo;
+import main.java.mjl.folderw.frontend.awtswing.Folderscale;
 
 public class FolderscaleDummyForTest extends Folderscale{
     String outputMessages = "";

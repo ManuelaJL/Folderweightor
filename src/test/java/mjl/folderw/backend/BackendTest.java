@@ -90,40 +90,40 @@ class BackendTest {
         long resultSize = testedEntity.analyzeFolder(thisFolder);
 
         assertEquals(118, resultSize);
-        ArrayList<Folderinfo> basefolderSubfolders = thisFolder.getSubs();
+        ArrayList<Folderinfo> basefolderSubfolders = thisFolder.getSubfolder();
         assertEquals(4, basefolderSubfolders.size());
         Folderinfo expectedFolderB = basefolderSubfolders.get(0);
         assertEquals("FolderB", expectedFolderB.getName());
         { //these brakets are just to make it more overviewable
-            assertEquals(3, expectedFolderB.getSubs().size());
-            Folderinfo expectedFolderBA = expectedFolderB.getSubs().get(0);
+            assertEquals(3, expectedFolderB.getSubfolder().size());
+            Folderinfo expectedFolderBA = expectedFolderB.getSubfolder().get(0);
             {
                 assertEquals("FolderBA", expectedFolderBA.getName());
-                ArrayList<Folderinfo> folderBA_subs = expectedFolderBA.getSubs();
+                ArrayList<Folderinfo> folderBA_subs = expectedFolderBA.getSubfolder();
                 assertEquals(2, folderBA_subs.size()); // FileBAA, FileBAB
-                Folderinfo expectedFileBAA = expectedFolderBA.getSubs().get(0);
+                Folderinfo expectedFileBAA = expectedFolderBA.getSubfolder().get(0);
                 assertEquals("FileBAA", expectedFileBAA.getName());
-                assertEquals(0, expectedFileBAA.getSubs().size());
-                Folderinfo expectedFileBAB = expectedFolderBA.getSubs().get(1);
+                assertEquals(0, expectedFileBAA.getSubfolder().size());
+                Folderinfo expectedFileBAB = expectedFolderBA.getSubfolder().get(1);
                 assertEquals("FileBAB", expectedFileBAB.getName());
-                assertEquals(0, expectedFileBAB.getSubs().size());
+                assertEquals(0, expectedFileBAB.getSubfolder().size());
 
             }
-            Folderinfo expectedFolderBB = expectedFolderB.getSubs().get(1);
+            Folderinfo expectedFolderBB = expectedFolderB.getSubfolder().get(1);
             {
                 assertEquals("FolderBB", expectedFolderBB.getName());
-                assertEquals(1, expectedFolderBB.getSubs().size());
-                Folderinfo expectedFileBBA = expectedFolderBB.getSubs().get(0);
-                assertEquals(0, expectedFileBBA.getSubs().size());
+                assertEquals(1, expectedFolderBB.getSubfolder().size());
+                Folderinfo expectedFileBBA = expectedFolderBB.getSubfolder().get(0);
+                assertEquals(0, expectedFileBBA.getSubfolder().size());
                 assertEquals("FileBBA", expectedFileBBA.getName());
             }
-            Folderinfo expectedFolderBC = expectedFolderB.getSubs().get(2);
+            Folderinfo expectedFolderBC = expectedFolderB.getSubfolder().get(2);
             {
                 assertEquals("FolderBC", expectedFolderBC.getName());
 
-                assertEquals(4, expectedFolderBC.getSubs().size());
-                for (Folderinfo subsub : expectedFolderBC.getSubs()) {
-                    assertEquals(0, subsub.getSubs().size());
+                assertEquals(4, expectedFolderBC.getSubfolder().size());
+                for (Folderinfo subsub : expectedFolderBC.getSubfolder()) {
+                    assertEquals(0, subsub.getSubfolder().size());
                     assertTrue(
                             subsub.getName().equals("FileBCA")
                                     || subsub.getName().equals("FileBCB")
@@ -179,7 +179,7 @@ class BackendTest {
         thisFolder.findTotalPercentages(resultSize);
 
         assertEquals(100, thisFolder.getMainFrac()); //base folder has the default value
-        ArrayList<Folderinfo> basefolderSubfolders = thisFolder.getSubs();
+        ArrayList<Folderinfo> basefolderSubfolders = thisFolder.getSubfolder();
         for (Folderinfo fold : basefolderSubfolders) {
             float roundedMainFrac = Math.round(fold.getMainFrac());
             switch (fold.getName()) {
@@ -194,10 +194,10 @@ class BackendTest {
                     break;
                 case "FolderB":
                     assertEquals(53, roundedMainFrac);
-                    ArrayList<Folderinfo> subfolder1_subs = fold.getSubs();
+                    ArrayList<Folderinfo> subfolder1_subs = fold.getSubfolder();
                     for (Folderinfo sub : subfolder1_subs) {
                         float roundedMainFracsub = Math.round(sub.getMainFrac());
-                        ArrayList<Folderinfo> subfolder2_subs = sub.getSubs();
+                        ArrayList<Folderinfo> subfolder2_subs = sub.getSubfolder();
                         switch (sub.getName()) {
                             case "FolderBA":
                                 assertEquals(25, roundedMainFracsub);
@@ -227,7 +227,7 @@ class BackendTest {
                                 assertEquals(10., roundedMainFracsub);
                                 for (Folderinfo subsub : subfolder2_subs) {
                                     float roundedMainFracsubsub = Math.round(subsub.getMainFrac());
-                                    assertEquals(0, subsub.getSubs().size());
+                                    assertEquals(0, subsub.getSubfolder().size());
                                     switch (subsub.getName()) {
                                         case "FileBCA":
                                             assertEquals(3, roundedMainFracsubsub);

@@ -3,16 +3,11 @@ package mjl.folderw.model;
 import java.io.File;
 import java.util.ArrayList;
 
-/*
- * After you press "Draw", resize the window so the image appears.
- */
-
 public class Folderinfo {
 	public File path;
 	private final String name;
 	private long size = 0;
 	private final ArrayList<Folderinfo> subfolder;
-	public ArrayList<Folderinfo> biggest;
 	float mainFrac = 999; //how much of topmost root folder it is
 	int debugLevel;
 	
@@ -27,7 +22,6 @@ public class Folderinfo {
 			name = path.getName();
 		}
 		subfolder = new ArrayList<>();
-		biggest = new ArrayList<>();
 	}
 	
 
@@ -51,7 +45,7 @@ public class Folderinfo {
 		return size;
 	}
 
-	public ArrayList<Folderinfo> getSubs(){
+	public ArrayList<Folderinfo> getSubfolder(){
 		return subfolder;
 	}
 

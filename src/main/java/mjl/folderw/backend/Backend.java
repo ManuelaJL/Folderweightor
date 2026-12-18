@@ -137,7 +137,7 @@ public class Backend {
 
         starttime = System.currentTimeMillis();
 
-        folder.getSubs().sort(Comparator.comparing(Folderinfo::getSize).reversed());
+        folder.getSubfolder().sort(Comparator.comparing(Folderinfo::getSize).reversed());
 
         stoptime = System.currentTimeMillis();
 

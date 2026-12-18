@@ -102,12 +102,12 @@ class ScaleCanvas extends Canvas {
 
         int nextwidth;
         nextColor();
-        int numSubfolders = currFolder.getSubs().size();
+        int numSubfolders = currFolder.getSubfolder().size();
         for (int i = 0; i < numSubfolders; i++) {
-            nextwidth = (int) currFolder.getSubs().get(i).getMainFrac() * breite / 100;
+            nextwidth = (int) currFolder.getSubfolder().get(i).getMainFrac() * breite / 100;
             if (nextwidth < 1) break;
             say("(3) The width of " + currFolder.getName() + " will be " + nextwidth);
-            drawSubFolders(currFolder.getSubs().get(i), poshor, posvert + barwidth, g);
+            drawSubFolders(currFolder.getSubfolder().get(i), poshor, posvert + barwidth, g);
             poshor += nextwidth;
             nextColor();
         }
